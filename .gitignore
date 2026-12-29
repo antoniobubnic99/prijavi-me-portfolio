@@ -1,0 +1,29 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# production
+/.next
+/out
+
+# env files — NIKAD ne commitaj ovo
+.env
+.env.local
+.env.*.local
+.env.vercel
+
+# debug
+npm-debug.log*
+
+# vercel
+.vercel
+
+# supabase local CLI state
+supabase/.temp/
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+.vercel

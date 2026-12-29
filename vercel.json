@@ -1,0 +1,27 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/process-pdf-queue",
+      "schedule": "0 6 * * *"
+    },
+    {
+      "path": "/api/cron/scrape-nn",
+      "schedule": "0 3 * * *"
+    },
+    {
+      "path": "/api/cron/scrape-hzz",
+      "schedule": "0 4 * * *"
+    },
+    {
+      "path": "/api/cron/gdpr-cleanup",
+      "schedule": "0 2 * * *"
+    },
+    {
+      "path": "/api/cron/hp-tracking",
+      "schedule": "0 8 * * *"
+    }
+  ],
+  "regions": [
+    "fra1"
+  ]
+}
