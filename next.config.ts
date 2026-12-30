@@ -1,6 +1,12 @@
 import type { NextConfig } from 'next';
 import { withSentryConfig } from '@sentry/nextjs';
 
+// Lokalni Supabase (http://127.0.0.1:54321) nije na *.supabase.co, pa ga CSP inače blokira
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? '';
+const localSupabase = /^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(supabaseUrl)
+  ? ` ${supabaseUrl} ${supabaseUrl.replace('http', 'ws')}`
+  : '';
+
 const securityHeaders = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
   { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
@@ -15,7 +21,7 @@ const securityHeaders = [
       "img-src 'self' data: https:",
       "font-src 'self' data:",
       "frame-src https://js.stripe.com https://hooks.stripe.com",
-      "connect-src 'self' https://api.stripe.com https://*.supabase.co wss://*.supabase.co",
+      `connect-src 'self' https://api.stripe.com https://*.supabase.co wss://*.supabase.co${localSupabase}`,
     ].join('; '),
   },
 ];

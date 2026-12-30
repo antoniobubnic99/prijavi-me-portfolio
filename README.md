@@ -17,6 +17,18 @@ deleted automatically after 30 days.
 
 ---
 
+## Screenshots
+
+All data shown is fictional and comes from [`supabase/seed.sql`](supabase/seed.sql). The interface is in Croatian.
+
+| Home | Tender list |
+|---|---|
+| ![Home page](docs/screenshots/home.jpg) | ![Tender list with filters](docs/screenshots/contests.png) |
+| **Upload documents and see the cost** | **Application status** |
+| ![Document upload with cost estimate](docs/screenshots/apply.png) | ![Application timeline from payment to delivery](docs/screenshots/application-detail.png) |
+| **My applications** | **Admin: print queue** |
+| ![List of applications](docs/screenshots/applications.png) | ![Admin print queue](docs/screenshots/admin.png) |
+
 ## Features
 
 - **Tender aggregation** — daily ingest from *Narodne novine* and HZZ, normalised into one
@@ -109,8 +121,16 @@ cp .env.example .env.local     # fill in Supabase, Stripe, Resend and Upstash ke
 npm run dev                    # http://localhost:3000
 ```
 
-Database: apply `supabase/migrations/*.sql` in order against a Supabase project, then run
-`npm run gen-types`.
+Database, with Docker and the [Supabase CLI](https://supabase.com/docs/guides/local-development):
+
+```bash
+npx supabase init
+npx supabase start
+npx supabase db reset          # applies all migrations and the fictional demo data
+npx supabase status            # local URL and keys for .env.local
+```
+
+Demo logins are listed at the top of `supabase/seed.sql`. Use the seed on a local database only.
 
 ## Project status
 

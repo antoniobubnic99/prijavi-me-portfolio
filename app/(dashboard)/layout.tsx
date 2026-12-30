@@ -52,7 +52,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         <div className="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between">
           <div className="flex items-center gap-6">
             <Link href="/" className="font-extrabold text-blue-600 text-lg tracking-tight">
-              Prijavi me na natjecaj
+              Prijavi me na natječaj
             </Link>
             <nav className="hidden sm:flex items-center gap-1">
               {navLinks.map(link => (

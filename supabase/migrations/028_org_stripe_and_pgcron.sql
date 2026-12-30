@@ -8,6 +8,9 @@ ALTER TABLE public.organizations
 --   ALTER DATABASE postgres SET app.base_url = 'https://tvoja-app.vercel.app';
 --   ALTER DATABASE postgres SET app.cron_secret = 'tvoj-cron-secret';
 
+CREATE EXTENSION IF NOT EXISTS pg_cron;
+CREATE EXTENSION IF NOT EXISTS pg_net;
+
 SELECT cron.schedule(
   'pdf-queue-fallback',
   '*/10 * * * *',
